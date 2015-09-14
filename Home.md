@@ -62,11 +62,18 @@ namespace FL.Fontend.Controllers
 
             #endregion
 
-            #region Get
-            GMDKHelper.GetTenDaysFuFirst(ref model, "H");
+            #region Get TenDays&FuFirst&Plate
+            model.mode = "H";
+            GMDKHelper.GetTenDaysFuFirst(ref model);
             GMDKHelper.GetDPlate(ref model);
             GMDKHelper.GetTPlate(ref model);
             #endregion
+
+            GMDKHelper.GetEightDoor(ref model);
+
+            GMDKHelper.GetNineStar(ref model);
+
+            GMDKHelper.GetEightGod(ref model);
 
             model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
             ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
@@ -98,7 +105,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生年下拉資料
+        /// 取得年下拉資料
         /// </summary>
         private void GetYearList()
         {
@@ -119,7 +126,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生月下拉資料
+        /// 取得月下拉資料
         /// </summary>
         private void GetMonthList()
         {
@@ -139,7 +146,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生日下拉資料
+        /// 取得日下拉資料
         /// </summary>
         /// <param name="year"></param>
         /// <param name="month"></param>
@@ -150,7 +157,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生日下拉資料(依月份判斷有幾日, ex:28日,30日,31日)
+        /// 取得日下拉資料(依月份判斷有幾日, ex:28日,30日,31日)
         /// </summary>
         /// <param name="year">出生年</param>
         /// <param name="month">出生月</param>
@@ -200,7 +207,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生時下拉資料
+        /// 取得時下拉資料
         /// </summary>
         private void GetHourList()
         {
@@ -220,7 +227,7 @@ namespace FL.Fontend.Controllers
         }
 
         /// <summary>
-        /// 取得出生分下拉資料
+        /// 取得分下拉資料
         /// </summary>
         private void GetMinuteList()
         {
@@ -237,26 +244,6 @@ namespace FL.Fontend.Controllers
                 liList.Add(li);
             }
             ViewBag.ddlMinute = liList;
-        }
-
-        /// <summary>
-        /// 取得流年下拉資料(含當下年及前五年跟後五年)
-        /// </summary>
-        private void GetFleetingList()
-        {
-            List<SelectListItem> liList = new List<SelectListItem>();
-            int nowYear = DateTime.Now.Year;
-
-            for (int i = (nowYear + 5); i <= (nowYear + 5) && i >= (nowYear - 5); i--)
-            {
-                if (i == 0)
-                    break;
-
-                SelectListItem li = new SelectListItem();
-                li.Text = li.Value = i.ToString();
-                liList.Add(li);
-            }
-            ViewBag.ddlFleeting = liList;
         }
 
         /// <summary>
@@ -312,6 +299,31 @@ namespace FL.Fontend.Controllers
 
 
             ViewBag.ddlBureauNumber = liList;
+        }
+
+        /// <summary>
+        /// 取得年月日時盤下拉資料
+        /// </summary>
+        private void GetPlate()
+        {
+            List<SelectListItem> liList = new List<SelectListItem>();
+            SelectListItem si = new SelectListItem();
+            si.Text = "時盤";
+            si.Value = "H";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "日盤";
+            si.Value = "D";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "月盤";
+            si.Value = "M";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "年盤";
+            si.Value = "Y";
+            liList.Add(si);
+            ViewBag.ddlPlate = liList;
         }
 
         #endregion
