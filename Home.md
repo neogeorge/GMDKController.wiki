@@ -69,11 +69,20 @@ namespace FL.Fontend.Controllers
             GMDKHelper.GetTPlate(ref model);
             #endregion
 
+            #region Get EightDoor&NineStar&EightGo
+            
             GMDKHelper.GetEightDoor(ref model);
-
             GMDKHelper.GetNineStar(ref model);
-
             GMDKHelper.GetEightGod(ref model);
+
+            #endregion
+
+            #region Get Good God & Bad God
+
+            GetGMDKGoodGod(ref model);
+            GetGMDKBadGod(ref model);
+
+            #endregion
 
             model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
             ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
@@ -324,6 +333,56 @@ namespace FL.Fontend.Controllers
             si.Value = "Y";
             liList.Add(si);
             ViewBag.ddlPlate = liList;
+        }
+
+        #endregion
+
+        #region Get Good God & Bad God
+
+        /// <summary>
+        /// 奇門遁甲吉神
+        /// </summary>
+        /// <param name="model"></param>
+        private void GetGMDKGoodGod(ref EightTextClass model)
+        {
+            GMDKHelper.GetSanQiDeShi(ref model); //三奇得使
+            GMDKHelper.GetSanQiShengDian(ref model); //三奇升殿
+            GMDKHelper.GetSanQiWangXiang(ref model); //三奇旺相格
+            GMDKHelper.GetTianFuShi(ref model); //天輔時(天赦時)
+            GMDKHelper.GetYuNuShouMenShi(ref model); //玉女守門時
+            GMDKHelper.GetTianDun(ref model); //天遁
+            GMDKHelper.GetDiDun(ref model); //地遁
+            GMDKHelper.GetRenDun(ref model); //人遁
+            GMDKHelper.GetShenDun(ref model); //神遁
+            GMDKHelper.GetGuiDun(ref model); //鬼遁
+            GMDKHelper.GetFengDun(ref model); //風遁
+            GMDKHelper.GetYunDun(ref model); //雲遁
+            GMDKHelper.GetLongDun(ref model); //龍遁
+            GMDKHelper.GetHuDun(ref model); //虎遁
+            GMDKHelper.GetSanZha(ref model); //三詐
+            GMDKHelper.GetDiJia(ref model); //地假
+            GMDKHelper.GetTianJia(ref model); //天假
+            GMDKHelper.GetRenJia(ref model); //人假
+            GMDKHelper.GetShenJia(ref model); //神假
+            GMDKHelper.GetGuiJia(ref model); //鬼假
+            GMDKHelper.GetFeiNiaoDieXue(ref model); //飛鳥跌穴
+            GMDKHelper.GetQingLongFanShou(ref model); //青龍返首
+            GMDKHelper.GetYuNuShouMenFang(ref model); //玉女守門方
+            GMDKHelper.GetQuanYi(ref model); //權怡
+            GMDKHelper.GetXiangZuo(ref model); //相佐
+            GMDKHelper.GetDiSiMen(ref model); //地私門
+        }
+
+        /// <summary>
+        /// 奇門遁甲兇神
+        /// </summary>
+        /// <param name="model"></param>
+        private void GetGMDKBadGod(ref EightTextClass model)
+        {
+            GMDKHelper.GetQingLongTaoZou(ref model); //青龍逃走
+            GMDKHelper.GetBaiHuChangKuang(ref model); //白虎猖狂
+            GMDKHelper.GetZhuQueRuJiang(ref model); //朱雀入江
+            GMDKHelper.GetTengSheYaoJiao(ref model); //騰蛇妖嬌
         }
 
         #endregion
