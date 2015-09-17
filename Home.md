@@ -22,6 +22,7 @@ namespace FL.Fontend.Controllers
             this.GetMinuteList();
             this.GetYinYangList();
             this.GetBureauNumberList();
+            this.GetAskList();
             return View(model);
         }
 
@@ -63,7 +64,7 @@ namespace FL.Fontend.Controllers
             #endregion
 
             #region Get TenDays&FuFirst&Plate
-            model.mode = "H";
+            model.typeMode = "H";
             GMDKHelper.GetTenDaysFuFirst(ref model);
             GMDKHelper.GetDPlate(ref model);
             GMDKHelper.GetTPlate(ref model);
@@ -84,8 +85,33 @@ namespace FL.Fontend.Controllers
 
             #endregion
 
+            #region Get Position
+            if (!string.IsNullOrEmpty(model.ddlAsk))
+            {
+                if (model.ddlAsk == "3" || model.ddlAsk == "4" || model.ddlAsk == "5" || model.ddlAsk == "7" || model.ddlAsk == "9")
+                    GMDKHelper.GetPosition2(ref model);
+                else if (model.ddlAsk == "6")
+                    GMDKHelper.GetPosition3(ref model);
+                else if (model.ddlAsk == "8")
+                    GMDKHelper.GetPosition4(ref model);
+                else if (model.ddlAsk == "10")
+                    GMDKHelper.GetPosition5(ref model);
+                else
+                    GMDKHelper.GetDefaultGood(ref model);
+            }
+            else
+                GMDKHelper.GetDefaultGood(ref model);
+
+            GMDKHelper.GetAskRemark(ref model);
+            #endregion
+
             model.CustData = "國曆 " + model.ddlYear + "/" + model.ddlMonth + "/" + model.ddlDay + "/" + " " + model.LabelE8 + "時";
-            ViewBag.message2 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
+            ViewBag.message1 = @"<script type='text/javascript' language='javascript'>$('#divPanel1').hide();$('#divPanel2').show();</script>";
+
+            if (model.mode != "1")
+                ViewBag.message2 = @"<script type='text/javascript' language='javascript'>RunAsk();</script>";
+            else
+                ViewBag.message2 = "";
 
             return Index(model);
         }
@@ -313,7 +339,7 @@ namespace FL.Fontend.Controllers
         /// <summary>
         /// 取得年月日時盤下拉資料
         /// </summary>
-        private void GetPlate()
+        private void GetPlateList()
         {
             List<SelectListItem> liList = new List<SelectListItem>();
             SelectListItem si = new SelectListItem();
@@ -333,6 +359,59 @@ namespace FL.Fontend.Controllers
             si.Value = "Y";
             liList.Add(si);
             ViewBag.ddlPlate = liList;
+        }
+
+        /// <summary>
+        /// 取得所求下拉資料
+        /// </summary>
+        private void GetAskList()
+        {
+            List<SelectListItem> liList = new List<SelectListItem>();
+            SelectListItem si = new SelectListItem();
+            si.Text = "求財";
+            si.Value = "1";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "求醫";
+            si.Value = "2";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "求神";
+            si.Value = "3";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "考試";
+            si.Value = "4";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "廣告";
+            si.Value = "5";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "隱密";
+            si.Value = "6";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "約會";
+            si.Value = "7";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "博戲";
+            si.Value = "8";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "搬家";
+            si.Value = "9";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "談判";
+            si.Value = "10";
+            liList.Add(si);
+            si = new SelectListItem();
+            si.Text = "競賽";
+            si.Value = "11";
+            liList.Add(si);
+            ViewBag.ddlAsk = liList;
         }
 
         #endregion
@@ -383,6 +462,26 @@ namespace FL.Fontend.Controllers
             GMDKHelper.GetBaiHuChangKuang(ref model); //白虎猖狂
             GMDKHelper.GetZhuQueRuJiang(ref model); //朱雀入江
             GMDKHelper.GetTengSheYaoJiao(ref model); //騰蛇妖嬌
+            GMDKHelper.GetDaGe(ref model); //大格
+            GMDKHelper.GetXiaoGe(ref model); //小格(伏格)
+            GMDKHelper.GetXingGe(ref model); //刑格
+            GMDKHelper.GetYearGe(ref model); //歲格
+            GMDKHelper.GetMonthGe(ref model); //月朔格
+            GMDKHelper.GetDayGe(ref model); //日格
+            GMDKHelper.GetTimeGe(ref model); //時格(伏吟格)
+            GMDKHelper.GetBo(ref model); //勃
+            GMDKHelper.GetGe(ref model); //格
+            GMDKHelper.GetYingRuBai(ref model); //熒入白
+            GMDKHelper.GetBaiRuYing(ref model); //白入熒
+            GMDKHelper.GetFuGanGe(ref model); //伏干格
+            GMDKHelper.GetFeiGanGe(ref model); //飛干格
+            GMDKHelper.GetFuGongGe(ref model); //伏宮格
+            GMDKHelper.GetFeiGongGe(ref model); //飛宮格
+            GMDKHelper.GetZhanGe(ref model); //戰格(同宮格)
+            GMDKHelper.GetEightDoorFuYin(ref model); //八門伏吟
+            GMDKHelper.GetNineStarFuYin(ref model); //九星伏吟
+            GMDKHelper.GetSixYiFuYin(ref model); //六儀伏吟
+            GMDKHelper.GetTenTanGaNFuYin(ref model); //十天干伏吟
         }
 
         #endregion
